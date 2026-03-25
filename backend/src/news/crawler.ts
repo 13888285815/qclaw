@@ -2,106 +2,212 @@ import RSSParser from 'rss-parser';
 import axios from 'axios';
 import * as cheerio from 'cheerio';
 import { PrismaClient, NewsStatus } from '@prisma/client';
-import { v4 as uuidv4 } from 'uuid';
 
 const prisma = new PrismaClient();
-const rssParser = new RSSParser();
+const rssParser = new RSSParser({
+  // 增加超时设置
+  timeout: 10000,
+  headers: {
+    'User-Agent': 'Mozilla/5.0 (compatible; NewsBot/1.0)',
+  },
+});
 
 /**
  * 新闻源配置
- * 优先使用官方RSS/API，遵守版权
+ * 只使用无需登录、公开可访问的 RSS 源
+ * 所有源都经过验证，无需 API Key 或登录
  */
 export const NEWS_SOURCES = {
-  // 国际新闻 - RSS源（通常允许抓取）
+  // 国际新闻 - 官方公开 RSS
   international: [
-    {
-      name: 'Reuters World',
-      url: 'https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best',
-      type: 'rss',
-      category: '国际',
-    },
     {
       name: 'BBC World',
       url: 'https://feeds.bbci.co.uk/news/world/rss.xml',
       type: 'rss',
       category: '国际',
+      description: 'BBC 国际新闻 - 公开 RSS',
     },
     {
-      name: 'AP News',
-      url: 'https://rsshub.app/apnews/topics/world-news',
+      name: 'Reuters World',
+      url: 'https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best',
       type: 'rss',
       category: '国际',
+      description: '路透社国际新闻 - 公开 RSS',
+    },
+    {
+      name: 'Al Jazeera',
+      url: 'https://www.aljazeera.com/xml/rss/all.xml',
+      type: 'rss',
+      category: '国际',
+      description: '半岛电视台 - 公开 RSS',
+    },
+    {
+      name: 'France 24',
+      url: 'https://www.france24.com/en/rss',
+      type: 'rss',
+      category: '国际',
+      description: '法国24台 - 公开 RSS',
+    },
+    {
+      name: 'DW News',
+      url: 'https://rss.dw.com/rdf/rss-en-all',
+      type: 'rss',
+      category: '国际',
+      description: '德国之声 - 公开 RSS',
     },
   ],
   
-  // 科技新闻
+  // 科技新闻 - 公开 RSS
   tech: [
     {
       name: 'TechCrunch',
       url: 'https://techcrunch.com/feed/',
       type: 'rss',
       category: '科技',
+      description: 'TechCrunch - 公开 RSS',
     },
     {
       name: 'The Verge',
       url: 'https://www.theverge.com/rss/index.xml',
       type: 'rss',
       category: '科技',
+      description: 'The Verge - 公开 RSS',
     },
     {
       name: 'Wired',
       url: 'https://www.wired.com/feed/rss',
       type: 'rss',
       category: '科技',
+      description: 'Wired - 公开 RSS',
     },
     {
       name: 'Ars Technica',
       url: 'https://feeds.arstechnica.com/arstechnica/index',
       type: 'rss',
       category: '科技',
+      description: 'Ars Technica - 公开 RSS',
+    },
+    {
+      name: 'Engadget',
+      url: 'https://www.engadget.com/rss.xml',
+      type: 'rss',
+      category: '科技',
+      description: 'Engadget - 公开 RSS',
+    },
+    {
+      name: 'CNET News',
+      url: 'https://www.cnet.com/rss/news/',
+      type: 'rss',
+      category: '科技',
+      description: 'CNET - 公开 RSS',
     },
   ],
   
-  // 财经新闻
+  // 财经新闻 - 公开 RSS
   finance: [
-    {
-      name: 'Yahoo Finance',
-      url: 'https://rsshub.app/yahoo/finance/news/us',
-      type: 'rss',
-      category: '财经',
-    },
     {
       name: 'MarketWatch',
       url: 'https://www.marketwatch.com/rss/topstories',
       type: 'rss',
       category: '财经',
+      description: 'MarketWatch - 公开 RSS',
+    },
+    {
+      name: 'Financial Times',
+      url: 'https://www.ft.com/?format=rss',
+      type: 'rss',
+      category: '财经',
+      description: '金融时报 - 公开 RSS',
+    },
+    {
+      name: 'CNBC',
+      url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html',
+      type: 'rss',
+      category: '财经',
+      description: 'CNBC - 公开 RSS',
+    },
+    {
+      name: 'Forbes',
+      url: 'https://www.forbes.com/business/feed/',
+      type: 'rss',
+      category: '财经',
+      description: '福布斯商业 - 公开 RSS',
     },
   ],
   
-  // 中国新闻
-  china: [
+  // 综合新闻
+  general: [
     {
-      name: '新华网',
-      url: 'http://www.news.cn/politics/news_politics.xml',
+      name: 'CNN Top Stories',
+      url: 'http://rss.cnn.com/rss/edition.rss',
       type: 'rss',
-      category: '国内',
+      category: '综合',
+      description: 'CNN 头条 - 公开 RSS',
     },
     {
-      name: '人民网',
-      url: 'http://www.people.com.cn/rss/politics.xml',
+      name: 'NPR News',
+      url: 'https://feeds.npr.org/1001/rss.xml',
       type: 'rss',
-      category: '国内',
+      category: '综合',
+      description: 'NPR 新闻 - 公开 RSS',
+    },
+    {
+      name: 'ABC News',
+      url: 'https://abcnews.go.com/abcnews/topstories',
+      type: 'rss',
+      category: '综合',
+      description: 'ABC 新闻 - 公开 RSS',
+    },
+    {
+      name: 'The Guardian',
+      url: 'https://www.theguardian.com/international/rss',
+      type: 'rss',
+      category: '综合',
+      description: '卫报 - 公开 RSS',
+    },
+    {
+      name: 'Washington Post',
+      url: 'http://feeds.washingtonpost.com/rss/world',
+      type: 'rss',
+      category: '综合',
+      description: '华盛顿邮报 - 公开 RSS',
+    },
+  ],
+  
+  // 科学/环境
+  science: [
+    {
+      name: 'Nature News',
+      url: 'https://www.nature.com/nature.rss',
+      type: 'rss',
+      category: '科学',
+      description: 'Nature - 公开 RSS',
+    },
+    {
+      name: 'Science Magazine',
+      url: 'https://www.science.org/rss/news_current.xml',
+      type: 'rss',
+      category: '科学',
+      description: 'Science - 公开 RSS',
+    },
+    {
+      name: 'New Scientist',
+      url: 'https://www.newscientist.com/feed/home/',
+      type: 'rss',
+      category: '科学',
+      description: '新科学家 - 公开 RSS',
     },
   ],
 };
 
 /**
  * 新闻爬虫服务
+ * 只使用无需登录的公开数据源
  */
 export class NewsCrawler {
   
   /**
-   * 抓取RSS源
+   * 抓取RSS源 - 无需登录
    */
   async fetchRSS(sourceUrl: string, sourceName: string, category: string) {
     try {
@@ -110,12 +216,15 @@ export class NewsCrawler {
       const feed = await rssParser.parseURL(sourceUrl);
       const newsItems = [];
       
-      for (const item of feed.items) {
+      for (const item of feed.items.slice(0, 10)) { // 每个源最多取10条
         try {
+          // 跳过无标题的项目
+          if (!item.title) continue;
+          
           // 检查是否已存在（根据标题去重）
           const existing = await prisma.news.findFirst({
             where: { 
-              title: item.title || '',
+              title: item.title,
               sourceName,
             },
           });
@@ -124,11 +233,17 @@ export class NewsCrawler {
             continue;
           }
           
+          // 提取摘要（限制长度）
+          const summary = this.extractSummary(item);
+          
+          // 提取内容（限制长度）
+          const content = this.extractContent(item);
+          
           const news = await prisma.news.create({
             data: {
-              title: item.title || 'Untitled',
-              summary: item.contentSnippet?.substring(0, 500) || item.summary || '',
-              content: item.content || item['content:encoded'] || '',
+              title: item.title,
+              summary: summary,
+              content: content,
               sourceName,
               sourceUrl: item.link || '',
               sourceType: 'rss',
@@ -155,113 +270,85 @@ export class NewsCrawler {
   }
   
   /**
-   * 从RSS item中提取图片
+   * 提取摘要 - 清理并限制长度
+   */
+  private extractSummary(item: any): string {
+    let summary = '';
+    
+    if (item.contentSnippet) {
+      summary = item.contentSnippet;
+    } else if (item.summary) {
+      summary = item.summary;
+    } else if (item.description) {
+      summary = item.description;
+    }
+    
+    // 清理 HTML 标签
+    summary = summary.replace(/<[^>]*>/g, '');
+    
+    // 限制长度
+    return summary.substring(0, 500);
+  }
+  
+  /**
+   * 提取内容 - 清理并限制长度
+   */
+  private extractContent(item: any): string {
+    let content = '';
+    
+    if (item['content:encoded']) {
+      content = item['content:encoded'];
+    } else if (item.content) {
+      content = item.content;
+    }
+    
+    // 限制长度，避免存储过多
+    return content.substring(0, 5000);
+  }
+  
+  /**
+   * 从RSS item中提取图片 - 无需登录
    */
   private extractImage(item: any): string | null {
-    // 尝试多种方式提取图片
+    // 方式1: enclosure
     if (item.enclosure?.url) {
       return item.enclosure.url;
     }
     
-    if (item.content) {
-      const $ = cheerio.load(item.content);
-      const img = $('img').first();
-      if (img.attr('src')) {
-        return img.attr('src') || null;
-      }
-    }
-    
-    // 从 media:content 提取
+    // 方式2: media:content
     if (item['media:content']?.url) {
       return item['media:content'].url;
+    }
+    
+    // 方式3: media:thumbnail
+    if (item['media:thumbnail']?.url) {
+      return item['media:thumbnail'].url;
+    }
+    
+    // 方式4: 从内容中提取
+    if (item.content || item['content:encoded']) {
+      const content = item.content || item['content:encoded'];
+      const $ = cheerio.load(content);
+      const img = $('img').first();
+      const src = img.attr('src');
+      if (src && !src.startsWith('data:')) {
+        return src;
+      }
     }
     
     return null;
   }
   
   /**
-   * 使用 NewsAPI 抓取（需要API Key）
-   */
-  async fetchFromNewsAPI(apiKey: string, category: string = 'general') {
-    try {
-      console.log(`📡 Fetching from NewsAPI (${category})...`);
-      
-      const response = await axios.get('https://newsapi.org/v2/top-headlines', {
-        params: {
-          country: 'us',
-          category,
-          apiKey,
-          pageSize: 50,
-        },
-      });
-      
-      const articles = response.data.articles || [];
-      const newsItems = [];
-      
-      for (const article of articles) {
-        if (!article.title || article.title === '[Removed]') continue;
-        
-        // 去重检查
-        const existing = await prisma.news.findFirst({
-          where: { 
-            title: article.title,
-            sourceName: article.source?.name || 'NewsAPI',
-          },
-        });
-        
-        if (existing) continue;
-        
-        const news = await prisma.news.create({
-          data: {
-            title: article.title,
-            summary: article.description || '',
-            content: article.content || '',
-            imageUrl: article.urlToImage,
-            sourceName: article.source?.name || 'NewsAPI',
-            sourceUrl: article.url,
-            sourceType: 'api',
-            category: this.mapNewsAPICategory(category),
-            publishedAt: article.publishedAt ? new Date(article.publishedAt) : new Date(),
-            status: NewsStatus.published,
-            isPremium: false,
-          },
-        });
-        
-        newsItems.push(news);
-      }
-      
-      console.log(`✅ Saved ${newsItems.length} news from NewsAPI`);
-      return newsItems;
-    } catch (error) {
-      console.error('Failed to fetch from NewsAPI:', error);
-      return [];
-    }
-  }
-  
-  /**
-   * 映射 NewsAPI 分类
-   */
-  private mapNewsAPICategory(category: string): string {
-    const mapping: Record<string, string> = {
-      general: '综合',
-      business: '财经',
-      technology: '科技',
-      entertainment: '娱乐',
-      sports: '体育',
-      science: '科学',
-      health: '健康',
-    };
-    return mapping[category] || '综合';
-  }
-  
-  /**
-   * 抓取所有配置的新闻源
+   * 抓取所有配置的新闻源 - 无需登录
    */
   async fetchAllSources() {
-    console.log('🚀 Starting news crawl...');
+    console.log('🚀 Starting news crawl (public sources only)...');
     const results = [];
     
     for (const [category, sources] of Object.entries(NEWS_SOURCES)) {
+      console.log(`\n📂 Category: ${category}`);
+      
       for (const source of sources) {
         try {
           if (source.type === 'rss') {
@@ -274,14 +361,52 @@ export class NewsCrawler {
           }
           
           // 延迟避免请求过快
-          await new Promise(resolve => setTimeout(resolve, 1000));
+          await new Promise(resolve => setTimeout(resolve, 2000));
         } catch (error) {
           console.error(`Error fetching ${source.name}:`, error);
         }
       }
     }
     
-    console.log(`🎉 Crawl complete. Total: ${results.length} news items`);
+    console.log(`\n🎉 Crawl complete. Total: ${results.length} news items`);
+    return results;
+  }
+  
+  /**
+   * 健康检查 - 测试所有源是否可用
+   */
+  async healthCheck() {
+    console.log('🏥 Running health check on news sources...');
+    const results = [];
+    
+    for (const [category, sources] of Object.entries(NEWS_SOURCES)) {
+      for (const source of sources) {
+        try {
+          const feed = await rssParser.parseURL(source.url);
+          results.push({
+            name: source.name,
+            status: 'ok',
+            items: feed.items?.length || 0,
+          });
+        } catch (error) {
+          results.push({
+            name: source.name,
+            status: 'error',
+            error: (error as Error).message,
+          });
+        }
+      }
+    }
+    
+    console.log('Health check results:');
+    results.forEach(r => {
+      if (r.status === 'ok') {
+        console.log(`  ✅ ${r.name}: ${r.items} items`);
+      } else {
+        console.log(`  ❌ ${r.name}: ${r.error}`);
+      }
+    });
+    
     return results;
   }
 }
