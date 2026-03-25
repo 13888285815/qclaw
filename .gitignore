@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 数据库
+*.db
+*.sqlite
+
+# 上传文件
+uploads/
+public/uploads/
+
+# 测试
+coverage/
+.nyc_output/
+
+# 构建输出
+.next/
+out/

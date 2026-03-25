@@ -1,0 +1,309 @@
+// 数据库模型定义 - Prisma Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== 用户相关 ====================
+
+model User {
+  id                  String   @id @default(uuid())
+  email               String   @unique
+  phone               String?  @unique
+  passwordHash        String
+  name                String?
+  avatar              String?
+  
+  // 订阅信息
+  subscriptionTier     SubscriptionTier @default(free)
+  subscriptionExpiresAt DateTime?
+  
+  // 设备信息
+  lastLoginAt         DateTime?
+  lastLoginDevice     String?
+  
+  // 时间戳
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  
+  // 关联
+  subscriptions       Subscription[]
+  newsViews           NewsView[]
+  videoViews          VideoView[]
+  payments            Payment[]
+  
+  @@map("users")
+}
+
+enum SubscriptionTier {
+  free      // 免费用户
+  monthly   // 月度订阅
+  yearly    // 年度订阅
+}
+
+// ==================== 订阅管理 ====================
+
+model Subscription {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  
+  plan            SubscriptionPlan
+  status          SubscriptionStatus
+  
+  // 支付信息
+  paymentMethod   String   // wechat, alipay, stripe, paypal
+  paymentId       String?  // 第三方支付ID
+  
+  // 时间
+  startedAt       DateTime @default(now())
+  expiresAt       DateTime
+  cancelledAt     DateTime?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("subscriptions")
+}
+
+enum SubscriptionPlan {
+  monthly_9_9    // 月度 9.9元
+  yearly_99     // 年度 99元
+}
+
+enum SubscriptionStatus {
+  active
+  expired
+  cancelled
+  pending
+}
+
+// ==================== 支付记录 ====================
+
+model Payment {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  
+  amount          Float    // 支付金额
+  currency        String   @default("CNY")
+  
+  method          PaymentMethod
+  status          PaymentStatus
+  
+  // 第三方信息
+  transactionId   String?  @unique // 第三方交易号
+  qrCodeUrl       String?  // 支付二维码
+  
+  // 元数据
+  metadata        Json?    // 额外信息
+  
+  paidAt          DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("payments")
+}
+
+enum PaymentMethod {
+  wechat
+  alipay
+  unionpay
+  stripe
+  paypal
+  mock           // 模拟支付（开发测试）
+}
+
+enum PaymentStatus {
+  pending
+  paid
+  failed
+  refunded
+  cancelled
+}
+
+// ==================== 新闻管理 ====================
+
+model News {
+  id              String   @id @default(uuid())
+  
+  // 内容
+  title           String
+  summary         String?  @db.Text
+  content         String?  @db.Text
+  imageUrl        String?
+  videoUrl        String?
+  
+  // 来源
+  sourceName      String   // 来源名称
+  sourceUrl       String   // 原文链接
+  sourceType      String   // rss, api, manual
+  
+  // 分类和标签
+  category        String?  // 科技、财经、娱乐...
+  tags            String[] // 标签数组
+  
+  // 状态
+  status          NewsStatus @default(draft)
+  isPremium       Boolean  @default(false) // 是否需订阅
+  
+  // 统计
+  viewCount       Int      @default(0)
+  clickCount      Int      @default(0)
+  
+  // 时间
+  publishedAt     DateTime? // 原发布时间
+  fetchedAt       DateTime  @default(now()) // 抓取时间
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // 撤回相关
+  withdrawnAt     DateTime?
+  withdrawnReason String?
+  withdrawnBy     String?
+  
+  // 关联
+  views           NewsView[]
+  
+  @@index([status, publishedAt])
+  @@index([category])
+  @@index([sourceName])
+  @@map("news")
+}
+
+enum NewsStatus {
+  draft       // 草稿
+  published   // 已发布
+  withdrawn   // 已撤回
+  deleted     // 已删除
+}
+
+// 新闻浏览记录
+model NewsView {
+  id          String   @id @default(uuid())
+  newsId      String
+  news        News     @relation(fields: [newsId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  
+  deviceInfo  String?  // 设备信息JSON
+  ip          String?
+  viewedAt    DateTime @default(now())
+  
+  @@map("news_views")
+}
+
+// ==================== 视频管理 ====================
+
+model Video {
+  id              String   @id @default(uuid())
+  
+  // 内容
+  title           String
+  description     String?  @db.Text
+  thumbnailUrl    String?
+  
+  // 来源
+  sourcePlatform  String   // youtube, bilibili, tiktok
+  sourceId        String?  // 平台视频ID
+  sourceUrl       String   // 原视频链接
+  embedUrl        String?  // 嵌入播放链接
+  
+  // 排名
+  rank            Int      // 1-10
+  rankDate        DateTime @default(now()) // 排名日期
+  
+  // 状态
+  status          VideoStatus @default(active)
+  isPremium       Boolean  @default(true)
+  
+  // 统计
+  viewCount       Int      @default(0)
+  playCount       Int      @default(0)
+  duration        Int?     // 时长(秒)
+  
+  // 时间
+  publishedAt     DateTime?
+  fetchedAt       DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // 关联
+  views           VideoView[]
+  
+  @@unique([rankDate, rank])
+  @@index([rankDate, rank])
+  @@index([sourcePlatform])
+  @@map("videos")
+}
+
+enum VideoStatus {
+  active
+  inactive
+  deleted
+}
+
+// 视频观看记录
+model VideoView {
+  id          String   @id @default(uuid())
+  videoId     String
+  video       Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  
+  deviceInfo  String?
+  ip          String?
+  playDuration Int?    // 观看时长(秒)
+  viewedAt    DateTime @default(now())
+  
+  @@map("video_views")
+}
+
+// ==================== 系统日志 ====================
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  action      String   // 操作类型
+  entityType  String   // 实体类型 (news, user, video, payment)
+  entityId    String?  // 实体ID
+  userId      String?  // 操作用户
+  
+  oldValue    Json?    // 修改前值
+  newValue    Json?    // 修改后值
+  
+  ip          String?
+  userAgent   String?
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ==================== 爬虫配置 ====================
+
+model CrawlerSource {
+  id              String   @id @default(uuid())
+  name            String
+  type            String   // rss, api, html
+  url             String
+  config          Json?    // 额外配置
+  isActive        Boolean  @default(true)
+  
+  lastFetchedAt   DateTime?
+  fetchInterval   Int      @default(3600) // 抓取间隔(秒)
+  errorCount      Int      @default(0)
+  lastError       String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("crawler_sources")
+}
