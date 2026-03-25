@@ -25,4 +25,5 @@ coverage/
 
 # 构建输出
 .next/
-out/
+out/# 忽略打包文件
+*.zip
