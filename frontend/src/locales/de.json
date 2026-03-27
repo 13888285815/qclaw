@@ -1,0 +1,103 @@
+{
+  "common": {
+    "home": "Startseite",
+    "news": "Nachrichten",
+    "videos": "Videos",
+    "subscribe": "Abonnieren",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "profile": "Profil",
+    "logout": "Abmelden",
+    "language": "Sprache",
+    "welcome": "Willkommen beim Nachrichten-Abonnement",
+    "loading": "Laden..."
+  },
+  "home": {
+    "title": "Nachrichten-Abonnement-Plattform",
+    "subtitle": "Ausgewählte globale Nachrichten, für Sie personalisiert",
+    "latestNews": "Neueste Nachrichten",
+    "trending": "Trending",
+    "categories": "Kategorien",
+    "politics": "Politik",
+    "technology": "Technologie",
+    "entertainment": "Unterhaltung",
+    "sports": "Sport",
+    "business": "Wirtschaft",
+    "health": "Gesundheit",
+    "viewMore": "Mehr anzeigen",
+    "noData": "Keine Daten verfügbar"
+  },
+  "news": {
+    "title": "Nachrichtendetails",
+    "source": "Quelle",
+    "publishedAt": "Veröffentlicht am",
+    "share": "Teilen",
+    "relatedNews": "Ähnliche Nachrichten",
+    "comments": "Kommentare",
+    "writeComment": "Schreiben Sie Ihren Kommentar...",
+    "submitComment": "Absenden"
+  },
+  "subscribe": {
+    "title": "Wählen Sie Ihren Plan",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "yearlyDiscount": "40% sparen",
+    "free": "Kostenlos",
+    "basic": "Basis",
+    "premium": "Premium",
+    "features": {
+      "newsLimit": "Nachrichtenartikel",
+      "videos": "Video-Inhalte",
+      "ads": "Werbung",
+      "support": "Support"
+    },
+    "unlimited": "Unbegrenzt",
+    "withAds": "Mit Werbung",
+    "noAds": "Ohne Werbung",
+    "priority": "Prioritäts-Support"
+  },
+  "payment": {
+    "title": "Zahlung",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "card": "Kreditkarte",
+    "confirm": "Zahlung bestätigen",
+    "cancel": "Abbrechen",
+    "success": "Zahlung erfolgreich",
+    "failed": "Zahlung fehlgeschlagen"
+  },
+  "profile": {
+    "title": "Mein Profil",
+    "subscription": "Mein Abonnement",
+    "history": "Browserverlauf",
+    "favorites": "Favoriten",
+    "settings": "Einstellungen",
+    "editProfile": "Profil bearbeiten",
+    "changePassword": "Passwort ändern"
+  },
+  "login": {
+    "title": "Anmelden",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "rememberMe": "Angemeldet bleiben",
+    "forgotPassword": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "signUp": "Registrieren"
+  },
+  "register": {
+    "title": "Registrieren",
+    "username": "Benutzername",
+    "confirmPassword": "Passwort bestätigen",
+    "hasAccount": "Bereits ein Konto?",
+    "signIn": "Anmelden",
+    "terms": "Ich stimme den",
+    "termsOfService": "Nutzungsbedingungen zu"
+  },
+  "footer": {
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "copyright": "© 2026 Nachrichten-Abonnement-Plattform. Alle Rechte vorbehalten."
+  }
+}

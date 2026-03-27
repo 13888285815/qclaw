@@ -31,6 +31,7 @@ import authRoutes from './routes/auth';
 import paymentRoutes from './routes/payment';
 import videoRoutes from './routes/video';
 import adminRoutes from './routes/admin';
+import geoRoutes from './routes/geo';
 
 app.use('/api/news', newsRoutes);
 app.use('/api/user', userRoutes);
@@ -38,6 +39,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/video', videoRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/geo', geoRoutes);
 
 // 设备检测中间件
 app.use((req, res, next) => {

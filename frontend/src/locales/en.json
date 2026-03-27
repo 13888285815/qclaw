@@ -1,0 +1,103 @@
+{
+  "common": {
+    "home": "Home",
+    "news": "News",
+    "videos": "Videos",
+    "subscribe": "Subscribe",
+    "login": "Login",
+    "register": "Register",
+    "profile": "Profile",
+    "logout": "Logout",
+    "language": "Language",
+    "welcome": "Welcome to News Subscription Platform",
+    "loading": "Loading..."
+  },
+  "home": {
+    "title": "News Subscription Platform",
+    "subtitle": "Curated global news, personalized for you",
+    "latestNews": "Latest News",
+    "trending": "Trending",
+    "categories": "Categories",
+    "politics": "Politics",
+    "technology": "Technology",
+    "entertainment": "Entertainment",
+    "sports": "Sports",
+    "business": "Business",
+    "health": "Health",
+    "viewMore": "View More",
+    "noData": "No data available"
+  },
+  "news": {
+    "title": "News Detail",
+    "source": "Source",
+    "publishedAt": "Published at",
+    "share": "Share",
+    "relatedNews": "Related News",
+    "comments": "Comments",
+    "writeComment": "Write your comment...",
+    "submitComment": "Submit"
+  },
+  "subscribe": {
+    "title": "Choose Your Plan",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "yearlyDiscount": "Save 40%",
+    "free": "Free",
+    "basic": "Basic",
+    "premium": "Premium",
+    "features": {
+      "newsLimit": "News articles",
+      "videos": "Video content",
+      "ads": "Ads",
+      "support": "Support"
+    },
+    "unlimited": "Unlimited",
+    "withAds": "With ads",
+    "noAds": "Ad-free",
+    "priority": "Priority support"
+  },
+  "payment": {
+    "title": "Payment",
+    "wechat": "WeChat Pay",
+    "alipay": "Alipay",
+    "card": "Credit Card",
+    "confirm": "Confirm Payment",
+    "cancel": "Cancel",
+    "success": "Payment Successful",
+    "failed": "Payment Failed"
+  },
+  "profile": {
+    "title": "My Profile",
+    "subscription": "My Subscription",
+    "history": "Browsing History",
+    "favorites": "Favorites",
+    "settings": "Settings",
+    "editProfile": "Edit Profile",
+    "changePassword": "Change Password"
+  },
+  "login": {
+    "title": "Login",
+    "email": "Email",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up"
+  },
+  "register": {
+    "title": "Register",
+    "username": "Username",
+    "confirmPassword": "Confirm Password",
+    "hasAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "terms": "I agree to the",
+    "termsOfService": "Terms of Service"
+  },
+  "footer": {
+    "about": "About Us",
+    "contact": "Contact Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "copyright": "© 2026 News Subscription Platform. All rights reserved."
+  }
+}

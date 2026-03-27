@@ -1,0 +1,103 @@
+{
+  "common": {
+    "home": "首页",
+    "news": "新闻",
+    "videos": "视频",
+    "subscribe": "订阅",
+    "login": "登录",
+    "register": "注册",
+    "profile": "个人中心",
+    "logout": "退出登录",
+    "language": "语言",
+    "welcome": "欢迎来到新闻订阅平台",
+    "loading": "加载中..."
+  },
+  "home": {
+    "title": "新闻订阅平台",
+    "subtitle": "汇聚全球资讯，定制你的信息流",
+    "latestNews": "最新新闻",
+    "trending": "热门话题",
+    "categories": "新闻分类",
+    "politics": "政治",
+    "technology": "科技",
+    "entertainment": "娱乐",
+    "sports": "体育",
+    "business": "商业",
+    "health": "健康",
+    "viewMore": "查看更多",
+    "noData": "暂无数据"
+  },
+  "news": {
+    "title": "新闻详情",
+    "source": "来源",
+    "publishedAt": "发布时间",
+    "share": "分享",
+    "relatedNews": "相关新闻",
+    "comments": "评论",
+    "writeComment": "写下你的评论...",
+    "submitComment": "提交评论"
+  },
+  "subscribe": {
+    "title": "选择订阅计划",
+    "monthly": "月付",
+    "yearly": "年付",
+    "yearlyDiscount": "省40%",
+    "free": "免费",
+    "basic": "基础版",
+    "premium": "高级版",
+    "features": {
+      "newsLimit": "新闻条数",
+      "videos": "视频内容",
+      "ads": "广告",
+      "support": "客服支持"
+    },
+    "unlimited": "无限",
+    "withAds": "有广告",
+    "noAds": "无广告",
+    "priority": "优先客服"
+  },
+  "payment": {
+    "title": "支付",
+    "wechat": "微信支付",
+    "alipay": "支付宝",
+    "card": "银行卡",
+    "confirm": "确认支付",
+    "cancel": "取消",
+    "success": "支付成功",
+    "failed": "支付失败"
+  },
+  "profile": {
+    "title": "个人中心",
+    "subscription": "我的订阅",
+    "history": "浏览历史",
+    "favorites": "收藏夹",
+    "settings": "设置",
+    "editProfile": "编辑资料",
+    "changePassword": "修改密码"
+  },
+  "login": {
+    "title": "登录",
+    "email": "邮箱",
+    "password": "密码",
+    "rememberMe": "记住我",
+    "forgotPassword": "忘记密码？",
+    "noAccount": "还没有账号？",
+    "signUp": "立即注册"
+  },
+  "register": {
+    "title": "注册",
+    "username": "用户名",
+    "confirmPassword": "确认密码",
+    "hasAccount": "已有账号？",
+    "signIn": "立即登录",
+    "terms": "我已阅读并同意",
+    "termsOfService": "服务条款"
+  },
+  "footer": {
+    "about": "关于我们",
+    "contact": "联系我们",
+    "privacy": "隐私政策",
+    "terms": "使用条款",
+    "copyright": "© 2026 新闻订阅平台. 保留所有权利."
+  }
+}

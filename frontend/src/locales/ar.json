@@ -1,0 +1,103 @@
+{
+  "common": {
+    "home": "الرئيسية",
+    "news": "الأخبار",
+    "videos": "الفيديو",
+    "subscribe": "اشترك",
+    "login": "تسجيل الدخول",
+    "register": "التسجيل",
+    "profile": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "language": "اللغة",
+    "welcome": "مرحباً بك في منصة الاشتراك الإخباري",
+    "loading": "جاري التحميل..."
+  },
+  "home": {
+    "title": "منصة الاشتراك الإخباري",
+    "subtitle": "أخبار عالمية منتقاة، مخصصة لك",
+    "latestNews": "آخر الأخبار",
+    "trending": "الرائج",
+    "categories": "التصنيفات",
+    "politics": "سياسة",
+    "technology": "تكنولوجيا",
+    "entertainment": "ترفيه",
+    "sports": "رياضة",
+    "business": "أعمال",
+    "health": "صحة",
+    "viewMore": "عرض المزيد",
+    "noData": "لا توجد بيانات"
+  },
+  "news": {
+    "title": "تفاصيل الخبر",
+    "source": "المصدر",
+    "publishedAt": "تاريخ النشر",
+    "share": "مشاركة",
+    "relatedNews": "أخبار ذات صلة",
+    "comments": "التعليقات",
+    "writeComment": "اكتب تعليقك...",
+    "submitComment": "إرسال"
+  },
+  "subscribe": {
+    "title": "اختر خطتك",
+    "monthly": "شهري",
+    "yearly": "سنوي",
+    "yearlyDiscount": "وفر 40%",
+    "free": "مجاني",
+    "basic": "أساسي",
+    "premium": "متميز",
+    "features": {
+      "newsLimit": "عدد الأخبار",
+      "videos": "محتوى فيديو",
+      "ads": "إعلانات",
+      "support": "الدعم"
+    },
+    "unlimited": "غير محدود",
+    "withAds": "مع إعلانات",
+    "noAds": "بدون إعلانات",
+    "priority": "دعم أولوي"
+  },
+  "payment": {
+    "title": "الدفع",
+    "wechat": "وي تشات باي",
+    "alipay": "علي باي",
+    "card": "بطاقة ائتمان",
+    "confirm": "تأكيد الدفع",
+    "cancel": "إلغاء",
+    "success": "تم الدفع بنجاح",
+    "failed": "فشل الدفع"
+  },
+  "profile": {
+    "title": "صفحتي",
+    "subscription": "اشتراكاتي",
+    "history": "سجل التصفح",
+    "favorites": "المفضلة",
+    "settings": "الإعدادات",
+    "editProfile": "تعديل الملف",
+    "changePassword": "تغيير كلمة المرور"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "rememberMe": "تذكرني",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "noAccount": "ليس لديك حساب؟",
+    "signUp": "سجل الآن"
+  },
+  "register": {
+    "title": "التسجيل",
+    "username": "اسم المستخدم",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "hasAccount": "لديك حساب بالفعل؟",
+    "signIn": "دخول",
+    "terms": "أوافق على",
+    "termsOfService": "شروط الخدمة"
+  },
+  "footer": {
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الاستخدام",
+    "copyright": "© 2026 منصة الاشتراك الإخباري. جميع الحقوق محفوظة."
+  }
+}

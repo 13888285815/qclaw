@@ -1,0 +1,103 @@
+{
+  "common": {
+    "home": "ホーム",
+    "news": "ニュース",
+    "videos": "動画",
+    "subscribe": "購読",
+    "login": "ログイン",
+    "register": "登録",
+    "profile": "プロフィール",
+    "logout": "ログアウト",
+    "language": "言語",
+    "welcome": "ニュース購読プラットフォームへようこそ",
+    "loading": "読み込み中..."
+  },
+  "home": {
+    "title": "ニュース購読プラットフォーム",
+    "subtitle": "世界中のニュースをあなたのためにカスタマイズ",
+    "latestNews": "最新ニュース",
+    "trending": "トレンド",
+    "categories": "カテゴリー",
+    "politics": "政治",
+    "technology": "テクノロジー",
+    "entertainment": "エンタメ",
+    "sports": "スポーツ",
+    "business": "ビジネス",
+    "health": "健康",
+    "viewMore": "もっと見る",
+    "noData": "データがありません"
+  },
+  "news": {
+    "title": "ニュース詳細",
+    "source": "情報源",
+    "publishedAt": "公開日",
+    "share": "共有",
+    "relatedNews": "関連ニュース",
+    "comments": "コメント",
+    "writeComment": "コメントを書く...",
+    "submitComment": "送信"
+  },
+  "subscribe": {
+    "title": "購読プランを選択",
+    "monthly": "月額",
+    "yearly": "年額",
+    "yearlyDiscount": "40%オフ",
+    "free": "無料",
+    "basic": "-basic",
+    "premium": "プレミアム",
+    "features": {
+      "newsLimit": "ニュース記事数",
+      "videos": "動画コンテンツ",
+      "ads": "広告",
+      "support": "サポート"
+    },
+    "unlimited": "無制限",
+    "withAds": "広告あり",
+    "noAds": "広告なし",
+    "priority": "優先サポート"
+  },
+  "payment": {
+    "title": "お支払い",
+    "wechat": "WeChat Pay",
+    "alipay": "アリペイ",
+    "card": "クレジットカード",
+    "confirm": "支払いを確認",
+    "cancel": "キャンセル",
+    "success": "支払い成功",
+    "failed": "支払い失敗"
+  },
+  "profile": {
+    "title": "マイページ",
+    "subscription": "購読状況",
+    "history": "閲覧履歴",
+    "favorites": "お気に入り",
+    "settings": "設定",
+    "editProfile": "プロフィール編集",
+    "changePassword": "パスワード変更"
+  },
+  "login": {
+    "title": "ログイン",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "rememberMe": "ログイン状態を保持",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "noAccount": "アカウントをお持ちでない方",
+    "signUp": "新規登録"
+  },
+  "register": {
+    "title": "新規登録",
+    "username": "ユーザー名",
+    "confirmPassword": "パスワード確認",
+    "hasAccount": "すでにアカウントをお持ちの方",
+    "signIn": "ログイン",
+    "terms": "に同意します",
+    "termsOfService": "利用規約"
+  },
+  "footer": {
+    "about": "会社概要",
+    "contact": "お問い合わせ",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "copyright": "© 2026 ニュース購読プラットフォーム. All rights reserved."
+  }
+}
